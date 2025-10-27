@@ -1,0 +1,144 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Base class
+class Person {
+protected:
+    string name;
+    int age;
+    string gender;
+
+public:
+    void setPersonData(const string &n, int a, const string &g) {
+        name = n; age = a; gender = g;
+    }
+
+    virtual void displayInfo() {
+        cout << "Name: " << name << "\nAge: " << age << "\nGender: " << gender << endl;
+    }
+
+    string getName() const { return name; }
+};
+
+// Derived class: Doctor
+class Doctor : public Person {
+    string doctorId;
+    string specialization;
+    double fee;
+
+public:
+    void setDoctorData(const string &id, const string &spec, double f) {
+        doctorId = id; specialization = spec; fee = f;
+    }
+
+    void displayInfo() override {
+        cout << "\n--- Doctor Details ---\n";
+        Person::displayInfo();
+        cout << "Doctor ID: " << doctorId
+             << "\nSpecialization: " << specialization
+             << "\nFee: " << fee << endl;
+    }
+
+    double getFee() const { return fee; }
+    string getId() const { return doctorId; }
+};
+
+// Derived class: Patient
+class Patient : public Person {
+    string patientId;
+    string disease;
+
+public:
+    void setPatientData(const string &id, const string &dis) {
+        patientId = id; disease = dis;
+    }
+
+    void displayInfo() override {
+        cout << "\n--- Patient Details ---\n";
+        Person::displayInfo();
+        cout << "Patient ID: " << patientId
+             << "\nDisease: " << disease << endl;
+    }
+
+    string getId() const { return patientId; }
+};
+
+// Appointment class
+class Appointment {
+    string date, time, doctorId, patientId, doctorName, patientName;
+
+public:
+    void setAppointment(const string &d, const string &t,
+                        const string &docId, const string &patId,
+                        const string &docName, const string &patName) {
+        date = d; time = t; doctorId = docId; patientId = patId;
+        doctorName = docName; patientName = patName;
+    }
+
+    void showAppointment() {
+        cout << "\n--- Appointment Details ---\n";
+        cout << "Doctor: " << doctorName << " (" << doctorId << ")"
+             << "\nPatient: " << patientName << " (" << patientId << ")"
+             << "\nDate: " << date << "\nTime: " << time << endl;
+    }
+};
+
+// Bill class
+class Bill {
+    string patientName;
+    double amount;
+
+public:
+    void generateBill(const string &name, double amt) {
+        patientName = name; amount = amt;
+    }
+
+    void showBill() {
+        cout << "\n--- Billing Details ---\n";
+        cout << "Patient: " << patientName
+             << "\nTotal Amount: Rs " << amount << endl;
+    }
+};
+
+int main() {
+    // Create doctors
+    Doctor d1;
+    d1.setPersonData("Dr. Mehta", 45, "Male");
+    d1.setDoctorData("D101", "Cardiologist", 1500.0);
+
+    Doctor d2;
+    d2.setPersonData("Dr. Kapoor", 38, "Female");
+    d2.setDoctorData("D102", "Dermatologist", 800.0);
+
+    // Create patients
+    Patient p1;
+    p1.setPersonData("Riya Sharma", 25, "Female");
+    p1.setPatientData("P501", "Heart Pain");
+
+    Patient p2;
+    p2.setPersonData("Amit Kumar", 30, "Male");
+    p2.setPatientData("P502", "Skin Rash");
+
+    // Display details
+    d1.displayInfo();
+    d2.displayInfo();
+    p1.displayInfo();
+    p2.displayInfo();
+
+    // Create appointment
+    Appointment a1;
+    a1.setAppointment("27/10/2025", "10:30 AM",
+                      d1.getId(), p1.getId(),
+                      d1.getName(), p1.getName());
+    a1.showAppointment();
+
+    // Generate bill
+    Bill b1;
+    double total = d1.getFee() + 500; // consultation fee + extra tests
+    b1.generateBill(p1.getName(), total);
+    b1.showBill();
+
+    return 0;
+}
